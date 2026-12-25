@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Prism — Three.js 3D Showcase &amp; RTX 4080 OptiX Preview</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-header">
+      <div class="title-group">
+        <span class="eyebrow">3D GEOMETRIC SCULPTURE SHOWCASE</span>
+        <h1>Aurelia Prism</h1>
+        <p class="subtitle">
+          实时 Three.js WebGL 交互雕塑场景，与同场景 RTX 4080 Blender Cycles OptiX 离线路径追踪高清渲染预览。
+        </p>
+      </div>
+      <div class="spec-pills">
+        <span class="pill pill-accent">Three.js r170 · WebGL</span>
+        <span class="pill">Three-Point Studio Lighting</span>
+        <span class="pill">Brushed Gold &amp; Optical Glass</span>
+      </div>
+    </header>
+
+    <main class="showcase-grid">
+      <!-- Interactive Three.js Canvas Card -->
+      <section class="card canvas-card" aria-label="Interactive Three.js 3D Canvas">
+        <div class="card-header">
+          <div>
+            <h2>实时交互画布</h2>
+            <p class="card-desc">拖拽旋转 · 滚轮缩放 · 右键平移（OrbitControls）</p>
+          </div>
+          <div class="canvas-controls">
+            <button id="btn-autorotate" class="ctrl-btn active" type="button" aria-pressed="true">
+              自动旋转：开
+            </button>
+            <button id="btn-reset" class="ctrl-btn" type="button">
+              重置视角
+            </button>
+          </div>
+        </div>
+        <div class="canvas-stage" id="canvas-stage">
+          <canvas id="three-canvas"></canvas>
+          <div class="stage-overlay-badge">
+            <span class="dot"></span>
+            <span>Real-Time WebGL · PBR Metallic &amp; Transmission</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="meta-item">
+            <span class="meta-label">主雕塑</span>
+            <span class="meta-value">(2,3) 黄金环形结 + 晶格二十面体</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">布光方案</span>
+            <span class="meta-value">暖主光 · 冷轮廓光 · 柔和补光</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">相机参数</span>
+            <span class="meta-value">FOV 38° · (0, 2.35, 5.6)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RTX 4080 Blender OptiX Rendered Preview Card -->
+      <section class="card preview-card" aria-label="RTX 4080 Blender OptiX Render Preview">
+        <div class="card-header">
+          <div>
+            <h2>RTX 4080 Blender OptiX 渲染预览</h2>
+            <p class="card-desc">同几何体、同材质参数与同相机视角离线路径追踪</p>
+          </div>
+          <a class="ctrl-btn link-btn" href="./preview-4080.png" target="_blank" rel="noopener">
+            打开原图 ↗
+          </a>
+        </div>
+        <div class="preview-frame" id="preview-trigger" role="button" tabindex="0" title="点击放大查看 1280×720 原图">
+          <img
+            id="preview-img"
+            src="./preview-4080.png"
+            alt="Aurelia Prism 1280x720 rendered with Blender Cycles OptiX on NVIDIA GeForce RTX 4080"
+            width="1280"
+            height="720"
+            loading="eager"
+          />
+          <div class="preview-zoom-hint">点击放大预览</div>
+        </div>
+        <div class="card-footer render-specs">
+          <div class="meta-item">
+            <span class="meta-label">渲染硬件</span>
+            <span class="meta-value" id="spec-gpu">NVIDIA GeForce RTX 4080</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">渲染引擎</span>
+            <span class="meta-value" id="spec-engine">Blender Cycles · OptiX (GPU)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">分辨率 / 采样</span>
+            <span class="meta-value" id="spec-res">1280 × 720 · 96 Samples</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Aurelia Prism · Dual-Pipeline 3D Showcase (Real-Time Three.js + Offline Blender Cycles OptiX)</span>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal for Full-Resolution Preview -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Full resolution render preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+    <img src="./preview-4080.png" alt="Aurelia Prism 1280x720 Full Resolution Preview" />
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
